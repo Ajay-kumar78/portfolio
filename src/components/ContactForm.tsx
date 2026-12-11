@@ -84,7 +84,7 @@ export function ContactForm({ selectedService }: ContactFormProps) {
     if (!hasEmailJsConfig({ serviceId, templateId, publicKey })) {
       setStatus('error');
       setFeedbackMessage(
-        `Direct form delivery is not configured yet. Please add your EmailJS environment variables (see README.md) or email me directly at ${PORTFOLIO_PROFILE.email}.`
+        'Something went wrong. Your message could not be sent. Please try again.'
       );
       return;
     }
@@ -122,15 +122,15 @@ export function ContactForm({ selectedService }: ContactFormProps) {
       } else {
         setStatus('error');
         setFeedbackMessage(
-          `Unable to send message right now. Please try again or email ${PORTFOLIO_PROFILE.email}.`
+          'Something went wrong. Your message could not be sent. Please try again.'
         );
       }
-    } catch {
-      setStatus('error');
-      setFeedbackMessage(
-        `Message delivery failed. Please try again or contact me directly at ${PORTFOLIO_PROFILE.email}.`
-      );
-    }
+      } catch {
+        setStatus('error');
+        setFeedbackMessage(
+          'Something went wrong. Your message could not be sent. Please try again.'
+        );
+      }
   };
 
   const inputBaseClass =

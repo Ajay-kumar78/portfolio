@@ -10,9 +10,9 @@ import {
   type ProjectCategory,
 } from './portfolio.ts';
 
-test('resolveInitialTheme defaults to dark and respects stored values', () => {
-  assert.equal(resolveInitialTheme(null), 'dark');
-  assert.equal(resolveInitialTheme('invalid'), 'dark');
+test('resolveInitialTheme defaults to light and respects stored values', () => {
+  assert.equal(resolveInitialTheme(null), 'light');
+  assert.equal(resolveInitialTheme('invalid'), 'light');
   assert.equal(resolveInitialTheme('light'), 'light');
   assert.equal(resolveInitialTheme('dark'), 'dark');
 });

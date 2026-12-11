@@ -24,12 +24,12 @@ export const ThemeContext = createContext<ThemeContextValue | undefined>(
 
 function readStoredTheme(): ThemeMode {
   if (typeof window === 'undefined') {
-    return 'dark';
+    return 'light';
   }
   try {
     return resolveInitialTheme(window.localStorage.getItem(THEME_STORAGE_KEY));
   } catch {
-    return 'dark';
+    return 'light';
   }
 }
 

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { ThemeProvider } from './context/ThemeContext';
 import { NAV_LINKS } from './data/portfolio';
 import { Navbar } from './components/Navbar';
@@ -104,6 +105,7 @@ export default function App() {
   return (
     <ThemeProvider>
       <PortfolioContent />
+      <Analytics />
     </ThemeProvider>
   );
 }
